@@ -1,0 +1,34 @@
+@import "tailwindcss";
+
+/* Custom theme */
+@theme {
+  --color-primary-50: #E6F3EF;
+  --color-primary-100: #B3DCD0;
+  --color-primary-200: #80C5B0;
+  --color-primary-300: #4DAE90;
+  --color-primary-400: #269A78;
+  --color-primary-500: #008060;
+  --color-primary-600: #006B50;
+  --color-primary-700: #004C3F;
+  --color-primary-800: #003D32;
+  --color-primary-900: #002E26;
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #9ca3af; }
+.dark ::-webkit-scrollbar-thumb { background: #4b5563; }
+.dark ::-webkit-scrollbar-thumb:hover { background: #6b7280; }
+
+/* Animations */
+@keyframes slide-up {
+  from { transform: translateY(12px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.animate-slide-up {
+  animation: slide-up 0.25s ease-out;
+}
