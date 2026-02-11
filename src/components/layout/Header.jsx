@@ -5,8 +5,8 @@ import DarkModeToggle from '../common/DarkModeToggle';
 
 const titles = {
   '/': 'Dashboard',
+  '/sourcer': 'AI Sourcer',
   '/search': 'Search Builder',
-  '/pipeline': 'Pipeline',
   '/resumes': 'Resume Intelligence',
   '/warroom': 'War Room',
   '/analytics': 'Analytics',
@@ -15,7 +15,7 @@ const titles = {
 export default function Header() {
   const { pathname } = useLocation();
   const base = '/' + (pathname.split('/')[1] || '');
-  const title = titles[base] || 'Talent Scout';
+  const title = titles[base] || 'Talent Sourcing Hub';
 
   return (
     <header className="h-16 shrink-0 bg-white dark:bg-gray-900 border-b border-gray-200 dark:border-gray-800 flex items-center justify-between px-6">

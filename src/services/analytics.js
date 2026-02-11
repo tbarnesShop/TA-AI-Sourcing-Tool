@@ -11,21 +11,13 @@ export async function queryBQ(sql, params, opts = {}) {
 }
 
 // Pre-built queries
-export async function getHiringFunnel(dateRange) {
-  // This would be customized per org's BQ schema
+export async function getSearchActivity(dateRange) {
   return queryBQ(`
-    SELECT stage, COUNT(*) as count
-    FROM \`dataset.candidates\`
-    WHERE created_at >= @start_date
-    GROUP BY stage
-    ORDER BY CASE stage
-      WHEN 'Sourced' THEN 1
-      WHEN 'Contacted' THEN 2
-      WHEN 'Screening' THEN 3
-      WHEN 'Interview' THEN 4
-      WHEN 'Offer' THEN 5
-      WHEN 'Hired' THEN 6
-    END
+    SELECT action, COUNT(*) as count
+    FROM \`dataset.activity_log\`
+    WHERE timestamp >= @start_date
+    GROUP BY action
+    ORDER BY count DESC
   `, { name: 'start_date', value: dateRange || '2025-01-01' });
 }
 

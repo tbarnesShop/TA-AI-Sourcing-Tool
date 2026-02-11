@@ -3,8 +3,8 @@ import { useAppStore } from '../../stores/appStore';
 
 const nav = [
   { to: '/', icon: HomeIcon, label: 'Dashboard' },
+  { to: '/sourcer', icon: SparklesIcon, label: 'AI Sourcer' },
   { to: '/search', icon: SearchIcon, label: 'Search Builder' },
-  { to: '/pipeline', icon: KanbanIcon, label: 'Pipeline' },
   { to: '/resumes', icon: FileIcon, label: 'Resumes' },
   { to: '/warroom', icon: UsersIcon, label: 'War Room' },
   { to: '/analytics', icon: ChartIcon, label: 'Analytics' },
@@ -19,7 +19,7 @@ export default function Sidebar() {
       {/* Logo */}
       <div className="flex items-center gap-3 px-4 h-16 border-b border-gray-800">
         <img src="/logo.png" alt="" className="w-8 h-8 rounded" />
-        {!collapsed && <span className="text-white font-bold text-lg tracking-tight">Talent Scout</span>}
+        {!collapsed && <span className="text-white font-bold text-lg tracking-tight">Talent Sourcing Hub</span>}
       </div>
 
       {/* Nav */}
@@ -57,14 +57,14 @@ export default function Sidebar() {
 }
 
 // ── Icons ──
+function SparklesIcon(p) {
+  return <svg {...p} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9.813 15.904L9 18.75l-.813-2.846a4.5 4.5 0 00-3.09-3.09L2.25 12l2.846-.813a4.5 4.5 0 003.09-3.09L9 5.25l.813 2.846a4.5 4.5 0 003.09 3.09L15.75 12l-2.846.813a4.5 4.5 0 00-3.09 3.09zM18.259 8.715L18 9.75l-.259-1.035a3.375 3.375 0 00-2.455-2.456L14.25 6l1.036-.259a3.375 3.375 0 002.455-2.456L18 2.25l.259 1.035a3.375 3.375 0 002.455 2.456L21.75 6l-1.036.259a3.375 3.375 0 00-2.455 2.456z" /></svg>;
+}
 function HomeIcon(p) {
   return <svg {...p} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M2.25 12l8.954-8.955a1.126 1.126 0 011.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25" /></svg>;
 }
 function SearchIcon(p) {
   return <svg {...p} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z" /></svg>;
-}
-function KanbanIcon(p) {
-  return <svg {...p} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M9 4.5v15m6-15v15m-10.875 0h15.75c.621 0 1.125-.504 1.125-1.125V5.625c0-.621-.504-1.125-1.125-1.125H4.125C3.504 4.5 3 5.004 3 5.625v12.75c0 .621.504 1.125 1.125 1.125z" /></svg>;
 }
 function FileIcon(p) {
   return <svg {...p} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}><path strokeLinecap="round" strokeLinejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" /></svg>;

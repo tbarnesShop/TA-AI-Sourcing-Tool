@@ -9,11 +9,10 @@ export function initCollections() {
   if (!qk) return;
   collections = {
     searches: qk.db.collection('saved_searches'),
-    candidates: qk.db.collection('candidates'),
-    pipelines: qk.db.collection('pipelines'),
     activity: qk.db.collection('activity_log'),
     resumes: qk.db.collection('resumes'),
     warRooms: qk.db.collection('war_rooms'),
+    sourcingRuns: qk.db.collection('sourcing_runs'),
   };
 }
 
@@ -68,58 +67,6 @@ export async function deleteSavedSearch(id) {
   logActivity('delete_search', `Deleted search ${id}`);
 }
 
-// ── Candidates ──
-export async function getCandidates(filters) {
-  if (!collections.candidates) return [];
-  try {
-    return filters ? await collections.candidates.where(filters).find() : await collections.candidates.find();
-  } catch (e) { console.error(e); return []; }
-}
-
-export async function createCandidate(data) {
-  if (!collections.candidates) return null;
-  const doc = await collections.candidates.create(data);
-  logActivity('save_candidate', `Added: ${data.name || 'Unknown'}`);
-  return doc;
-}
-
-export async function updateCandidate(id, updates) {
-  if (!collections.candidates) return;
-  await collections.candidates.update(id, updates);
-}
-
-export async function deleteCandidate(id) {
-  if (!collections.candidates) return;
-  await collections.candidates.delete(id);
-  logActivity('delete_candidate', `Deleted candidate ${id}`);
-}
-
-// ── Pipelines ──
-export async function getPipelines() {
-  if (!collections.pipelines) return [];
-  try {
-    return await collections.pipelines.find();
-  } catch (e) { console.error(e); return []; }
-}
-
-export async function createPipeline(data) {
-  if (!collections.pipelines) return null;
-  const doc = await collections.pipelines.create(data);
-  logActivity('create_pipeline', `Created: ${data.name}`);
-  return doc;
-}
-
-export async function updatePipeline(id, updates) {
-  if (!collections.pipelines) return;
-  await collections.pipelines.update(id, updates);
-}
-
-export async function deletePipeline(id) {
-  if (!collections.pipelines) return;
-  await collections.pipelines.delete(id);
-  logActivity('delete_pipeline', `Deleted pipeline ${id}`);
-}
-
 // ── Resumes ──
 export async function getResumes() {
   if (!collections.resumes) return [];
@@ -152,11 +99,9 @@ export async function createWarRoom(data) {
 
 // ── Stats ──
 export async function getDashboardStats() {
-  const stats = { searches: 0, candidates: 0, pipelines: 0, resumes: 0 };
+  const stats = { searches: 0, resumes: 0 };
   try {
     stats.searches = (await getSavedSearches()).length;
-    if (collections.candidates) stats.candidates = (await collections.candidates.find()).length;
-    if (collections.pipelines) stats.pipelines = (await collections.pipelines.find()).length;
     if (collections.resumes) stats.resumes = (await collections.resumes.find()).length;
   } catch (e) { console.debug(e); }
   return stats;

@@ -7,7 +7,7 @@ const COLORS = ['#008060', '#0A66C2', '#F48024', '#9C6ADE', '#EA4C89', '#20BEFF'
 
 export default function Analytics() {
   const searchCount = useSearchStore(s => s.searchCount);
-  const [stats, setStats] = useState({ searches: 0, candidates: 0, pipelines: 0, resumes: 0 });
+  const [stats, setStats] = useState({ searches: 0, resumes: 0 });
   const [activity, setActivity] = useState([]);
   const [bqConnected, setBqConnected] = useState(false);
 
@@ -45,24 +45,21 @@ export default function Analytics() {
     timeData.push({ date: label, actions: count });
   }
 
-  // Pipeline funnel
-  const funnelData = [
-    { stage: 'Sourced', count: Math.max(stats.candidates, 12) },
-    { stage: 'Contacted', count: Math.round(stats.candidates * 0.7) || 8 },
-    { stage: 'Screening', count: Math.round(stats.candidates * 0.4) || 5 },
-    { stage: 'Interview', count: Math.round(stats.candidates * 0.2) || 3 },
-    { stage: 'Offer', count: Math.round(stats.candidates * 0.1) || 1 },
-    { stage: 'Hired', count: Math.round(stats.candidates * 0.05) || 0 },
+  // Sourcing activity breakdown by type
+  const sourcingData = [
+    { channel: 'LinkedIn', count: Math.round(searchCount * 0.45) || 5 },
+    { channel: 'GitHub', count: Math.round(searchCount * 0.25) || 3 },
+    { channel: 'Stack Overflow', count: Math.round(searchCount * 0.15) || 2 },
+    { channel: 'Other', count: Math.round(searchCount * 0.15) || 1 },
   ];
 
   return (
     <div className="space-y-6">
       {/* Stats */}
-      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
+      <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
         <StatCard label="Total Searches" value={searchCount} />
         <StatCard label="Saved Searches" value={stats.searches} />
-        <StatCard label="Candidates" value={stats.candidates} />
-        <StatCard label="Resumes" value={stats.resumes} />
+        <StatCard label="Resumes Analyzed" value={stats.resumes} />
       </div>
 
       {/* Charts */}
@@ -104,13 +101,13 @@ export default function Analytics() {
           </div>
         </ChartCard>
 
-        {/* Pipeline Funnel */}
-        <ChartCard title="Pipeline Funnel">
+        {/* Sourcing Channels */}
+        <ChartCard title="Searches by Platform">
           <ResponsiveContainer width="100%" height={260}>
-            <BarChart data={funnelData} layout="vertical">
+            <BarChart data={sourcingData} layout="vertical">
               <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
               <XAxis type="number" tick={{ fontSize: 11 }} />
-              <YAxis type="category" dataKey="stage" tick={{ fontSize: 11 }} width={80} />
+              <YAxis type="category" dataKey="channel" tick={{ fontSize: 11 }} width={100} />
               <Tooltip />
               <Bar dataKey="count" fill="#008060" radius={[0, 4, 4, 0]} />
             </BarChart>
